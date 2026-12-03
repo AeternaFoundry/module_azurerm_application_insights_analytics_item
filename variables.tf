@@ -27,6 +27,22 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.application_insights_analytics_items : (
+        contains(["shared", "user"], v.scope)
+      )
+    ])
+    error_message = "must be one of: shared, user"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.application_insights_analytics_items : (
+        contains(["query", "function", "folder", "recent"], v.type)
+      )
+    ])
+    error_message = "must be one of: query, function, folder, recent"
+  }
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
